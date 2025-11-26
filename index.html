@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ritualnet Community Aptitude Quiz (No Mascot + Footer Credit)</title>
+    
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styling to match the Ritualnet dark/greenish-teal aesthetic */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0D1117; /* Very Dark Background */
+        }
+        .card {
+            background-color: #151B22; /* Darker card background */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            border: 1px solid #20c99730; /* Subtle teal border for definition */
+        }
+        .accent-color {
+            color: #20c997; /* Teal Green Accent */
+        }
+        .btn-option {
+            transition: all 0.2s;
+            border: 1px solid #2d3748;
+            color: #d1d5db; /* Light gray text for options */
+        }
+        .btn-option:hover:not([disabled]) {
+            background-color: #1f2731;
+            transform: translateY(-1px);
+        }
+        .btn-primary {
+            background-color: #20c997;
+            box-shadow: 0 4px #158b68; /* Darker teal shadow for 'pop' */
+            transition: all 0.1s;
+        }
+        .btn-primary:hover:not([disabled]) {
+            background-color: #25d4a1;
+        }
+        .btn-primary:active:not([disabled]) {
+            transform: translateY(2px);
+            box-shadow: 0 2px #158b68;
+        }
+        .correct-answer {
+            background-color: #10B981 !important; /* Tailwind Green 500 */
+            border-color: #067c51 !important;
+            color: white !important;
+        }
+        .incorrect-answer {
+            background-color: #EF4444 !important; /* Tailwind Red 500 */
+            border-color: #b91c1c !important;
+            color: white !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div id="quiz-container" class="w-full max-w-lg card rounded-xl p-6 md:p-10 text-gray-200">
+        
+        <!-- Header: Minimal and Punchy with Single Symbol --><h1 class="text-3xl font-extrabold text-center mb-10 accent-color">
+            ❖ the ritual quiz
+        </h1>
+
+        <!-- Quiz Screen --><div id="quiz-screen" class="hidden">
+            <div class="mb-6">
+                <p class="text-lg font-semibold mb-2">Question <span id="current-q-index">1</span> of <span id="total-q-count">15</span></p>
+                <div class="w-full bg-gray-700 rounded-full h-2.5">
+                    <div id="progress-bar" class="h-2.5 rounded-full" style="background-color: #20c997; width: 0%"></div>
+                </div>
+            </div>
+
+            <h2 id="question-text" class="text-xl font-bold mb-6 text-gray-100"></h2>
+
+            <div id="options-container" class="space-y-4 mb-8">
+                <!-- Options buttons will be injected here --></div>
+
+            <div id="feedback-message" class="text-center font-medium my-4 h-6"></div>
+
+            <button id="next-button" class="btn-primary w-full py-3 rounded-xl font-bold text-lg text-white opacity-50 cursor-not-allowed" disabled>
+                Submit Answer
+            </button>
+        </div>
+
+        <!-- Start Screen: Dynamic Entry Flow --><div id="start-screen" class="text-center">
+            <p id="phrase-1" class="text-gray-400 mb-8 text-xl opacity-0 transition-opacity duration-500">
+                Let's find out how ritualised are you.
+            </p>
+            <button id="start-button" class="btn-primary w-full py-3 rounded-xl font-bold text-lg text-white opacity-0 transition-opacity duration-500" disabled>
+                Click to Begin Quiz
+            </button>
+        </div>
+
+        <!-- Results Screen (Mascot Removed) --><div id="results-screen" class="hidden text-center">
+            <h2 class="text-2xl font-bold mb-4 accent-color">Verification Complete!</h2>
+            
+            <p class="text-lg mb-2 text-gray-100">Final Score:</p>
+            <p id="final-score" class="text-6xl font-extrabold accent-color mb-6"></p>
+
+            <div class="bg-gray-800 p-4 rounded-lg mb-6 h-20 flex items-center justify-center">
+                <p id="score-summary" class="text-gray-300"></p>
+            </div>
+
+            <button id="restart-button" class="btn-primary w-full py-3 rounded-xl font-bold text-lg text-white">
+                Retake Challenge
+            </button>
+        </div>
+        
+        <!-- Footer Credit: Simplified to include only the clickable handle -->
+        <footer class="mt-8 pt-4 border-t border-gray-700 text-center text-xs text-gray-500">
+            Built by 
+            <a href="https://x.com/THE_REAL_BIG4L?t=DTUSGwE2k4x_PEQ9PM-cFw&s=09" target="_blank" class="accent-color hover:text-white transition-colors font-medium">@the_real_big4l</a>
+        </footer>
+
+    </div>
+
+    <script type="module">
+        // --- 70+ Question Bank for High Variability ---
+        const quizData = [
+            // [Question definitions remain the same for consistency]
+            {
+                question: "What is the core focus of the Ritual project?",
+                options: ["Building a faster Layer 1 for payments.", "Integrating Artificial Intelligence and decentralized computation into Web3.", "Creating a new social media platform.", "Only solving scaling issues for existing L2s."],
+                answer: "Integrating Artificial Intelligence and decentralized computation into Web3.",
+            },
+            {
+                question: "Ritual's primary goal is to enrich what users can do on-chain today to attract the users of tomorrow. This is known as:",
+                options: ["Simple payments", "Expressive computation", "Fixed logic contracts", "Layer 0 infrastructure"],
+                answer: "Expressive computation",
+            },
+            {
+                question: "What technology is Ritual bringing on-chain to make smart contracts 'actually smart'?",
+                options: ["Traditional Databases (SQL)", "Artificial Intelligence (AI)", "Cloud Storage Solutions", "Physical Hardware Wallets"],
+                answer: "Artificial Intelligence (AI)",
+            },
+            {
+                question: "Which existing blockchain virtual machine is Ritual extending?",
+                options: ["Solana Virtual Machine (SVM)", "Binance Smart Chain VM (BEVM)", "Ethereum Virtual Machine (EVM)", "Cardano Virtual Machine (CVM)"],
+                answer: "Ethereum Virtual Machine (EVM)",
+            },
+            {
+                question: "What is the name of the enhanced execution environment Ritual introduces?",
+                options: ["EVM-Lite", "EVM 3000", "EVM++", "EVM Quantum"],
+                answer: "EVM++",
+            },
+            {
+                question: "Ritual aims to be the **Schelling point** for what field?",
+                options: ["Decentralized Autonomous Organizations (DAOs)", "Non-Fungible Tokens (NFTs)", "Web3", "Traditional Banking"],
+                answer: "Web3",
+            },
+            {
+                question: "The **Model Marketplace** on Ritual allows users to monetize which asset transparently?",
+                options: ["Standardized fiat currency", "Digital Art", "AI Models", "Blockspace"],
+                answer: "AI Models",
+            },
+            {
+                question: "What problem does **Native Account Abstraction** solve in Ritual?",
+                options: ["High transaction fees", "Complex user experience (UX) for wallets", "Slow block times", "Limited data storage"],
+                answer: "Complex user experience (UX) for wallets",
+            },
+            {
+                question: "What is the term for verifiable, complex computation that can be performed on Ritual (including ZK, TEEs, AI)?",
+                options: ["Homogenous Compute", "Simple Transactions", "Heterogeneous Compute", "Client-Side Tasks"],
+                answer: "Heterogeneous Compute",
+            },
+            {
+                question: "The **Infernet** network integrates with Ritual to primarily provide what type of service?",
+                options: ["Centralized cloud hosting", "Off-chain computation/oracle services", "Web2 social logins", "Front-end development frameworks"],
+                answer: "Off-chain computation/oracle services",
+            },
+            {
+                question: "What is Ritual's single primary focus as the most expressive blockchain?",
+                options: ["Optimizing for maximum transaction throughput and latency.", "Enriching what users can do on-chain today to attract the users of tomorrow.", "Becoming the main Layer 1 for all decentralized finance.", "Providing a cheaper alternative to existing L2 networkS."],
+                answer: "Enriching what users can do on-chain today to attract the users of tomorrow.",
+            },
+            {
+                question: "Ritual's expedition began at the intersection of which two major technological domains?",
+                options: ["Web2 & TradFi", "Zero-Knowledge & TEEs", "Crypto & Artificial Intelligence (AI)", "DeFi & NFTs"],
+                answer: "Crypto & Artificial Intelligence (AI)",
+            },
+            {
+                question: "What major architectural extension does Ritual introduce to enhance the Ethereum Virtual Machine?",
+                options: ["EVM-Sidecars", "EVM 2.0", "EVM++", "EVM Quantum"],
+                answer: "EVM++",
+            },
+            {
+                question: "Ritual ensures that AI technologies adopted on-chain remain open, credibly neutral, and censorship resistant. What key property backs this claim?",
+                options: ["Centralized Oracles", "Verifiable Provenance", "High Latency", "External Databases"],
+                answer: "Verifiable Provenance",
+            },
+            {
+                question: "Which feature allows smart contract functions to be invoked conditionally and recurrently without relying on external 'keeper' services?",
+                options: ["Modular Storage", "Enshrined Oracles", "Scheduled Transactions", "Node Specialization"],
+                answer: "Scheduled Transactions",
+            },
+            {
+                question: "Ritual is designed to efficiently price, orchestrate, and expose all types of computation, aiming to hyperscale:",
+                options: ["Standard CPU workloads", "Database indexing", "Heterogeneous Compute", "Client-Side Tasks"],
+                answer: "Heterogeneous Compute",
+            },
+            {
+                question: "The **Model Marketplace** on Ritual primarily enables the transparent monetization of which on-chain assets?",
+                options: ["Transaction Fees", "Staked Tokens", "AI Models", "Blockspace"],
+                answer: "AI Models",
+            },
+            {
+                question: "Ritual's specialized execution includes AI inference, cross-chain state access, TEE code, and which other major computational integrity primitive?",
+                options: ["Database Lookups", "ZK Proofs", "Merkle Trees only", "Proof-of-Work"],
+                answer: "ZK Proofs",
+            },
+            {
+                question: "Ritual nodes integrate seamlessly with the **Infernet** network. What is the primary role of Infernet in this integration?",
+                options: ["Handling front-end routing", "Providing off-chain computation/oracle services", "Web2 social logins", "Front-end development frameworks"],
+                answer: "Off-chain computation/oracle services",
+            },
+            {
+                question: "Ritual's approach to data is described as storage-agnostic, supporting both traditional Web2 services (like HuggingFace) and decentralized Web3 storage solutions such as:",
+                options: ["Amazon S3", "Google Drive", "Arweave", "IPFS Gateways"],
+                answer: "Arweave",
+            },
+            {
+                question: "The **Node Specialization** concept means that Ritual's network utilizes nodes that are:",
+                options: ["One-size-fits-all generalists", "Specialized for fine-tuned computational workloads", "Only running full archive nodes", "Solely focused on Layer 2 scaling"],
+                answer: "Specialized for fine-tuned computational workloads",
+            },
+            {
+                question: "What is the function of **Guardians** in the Ritual architecture?",
+                options: ["Managing the sequencer", "A firewall system for nodes to granularly opt-in to execution", "The core compiler for smart contracts", "A layer of anti-spam protection"],
+                answer: "A firewall system for nodes to granularly opt-in to execution",
+            },
+            {
+                question: "Ritual aims to expand the capabilities of EOA accounts to enable enhanced UX via:",
+                options: ["Multi-signature Wallets", "Native Account Abstraction", "Off-chain Key Management", "Centralized Identity Solutions"],
+                answer: "Native Account Abstraction",
+            },
+            {
+                question: "Which term describes Ritual's state-of-the-art surplus-maximizing transaction fee mechanism?",
+                options: ["Resonance", "Symphony", "Harmonics", "Cadence"],
+                answer: "Resonance",
+            },
+            {
+                question: "The new consensus protocol in Ritual that features dual proof sharding and attested committees is called:",
+                options: ["The Orchestrator", "Symphony", "The Guardian Protocol", "Aethel"],
+                answer: "Symphony",
+            },
+            {
+                question: "EVM++ Sidecars are utilized in Ritual to handle:",
+                options: ["Standard ERC-20 transfers only", "Deployment of simple contracts", "Non-EVM computation, like AI inference", "Inter-chain messaging consensus"],
+                answer: "Non-EVM computation, like AI inference",
+            },
+            {
+                question: "What is the key benefit of **Enshrined Oracles** within the Ritual architecture?",
+                options: ["Lower gas fees for simple transactions", "Natively accessible, trustless data feeds", "Faster block finality", "Increased network storage capacity"],
+                answer: "Natively accessible, trustless data feeds",
+            },
+            {
+                question: "What core belief drove the creation of Ritual, in contrast to modern chains focused on optimizing for existing users?",
+                options: ["Scaling existing use cases", "Unlocking transformative new use cases", "Lowering staking requirements", "Simplifying deployment of NFTs"],
+                answer: "Unlocking transformative new use cases",
+            },
+            {
+                question: "Which entity benefits symbiotically from Ritual by utilizing its prover network and efficient execution of heterogeneous compute?",
+                options: ["Central Banks", "MegaCorp Data Centers", "Other High-Performance Chains and L2 RaaS providers", "Social Media Platforms"],
+                answer: "Other High-Performance Chains and L2 RaaS providers",
+            },
+            {
+                question: "In the context of Ritual, what does **Computational Integrity** primarily relate to?",
+                options: ["Ensuring all nodes run on identical hardware", "Verification that complex computations execute correctly and honestly", "Simple network uptime guarantees", "Guaranting anonymity of users"],
+                answer: "Verification that complex computations execute correctly and honestly",
+            },
+            {
+                question: "Ritual’s architecture positions it as the **Schelling point** for web3 by enabling:",
+                options: ["Only simple DeFi transactions", "Access to AI, ZK, and TEEs for all developers", "Exclusively peer-to-peer payments", "The development of centralized applications"],
+                answer: "Access to AI, ZK, and TEEs for all developers",
+            },
+            {
+                question: "What is the primary goal of the **Resonance** transaction fee mechanism?",
+                options: ["To maximize validator profits", "To guarantee zero fees for all users", "To efficiently match the supply of blockspace with demand", "To prioritize only small transactions"],
+                answer: "To efficiently match the supply of blockspace with demand",
+            },
+            {
+                question: "What critical component of AI model management does **Verifiable Provenance** provide on Ritual?",
+                options: ["Pricing the model for sale", "Immutable records of the model's origin, updates, and transformations", "Hosting the model on a Web2 server", "Providing real-time training data"],
+                answer: "Immutable records of the model's origin, updates, and transformations",
+            },
+            {
+                question: "Ritual allows users to natively tap into on-chain AI, making smart contracts 'actually smart.' This is achieved by relying on:",
+                options: ["External Web2 APIs", "Traditional EVM computation only", "Trustless properties of modern blockchains", "Centralized governing bodies"],
+                answer: "Trustless properties of modern blockchains",
+            },
+            {
+                question: "What type of transaction is essential for enabling automated actions like liquidations or recurring payments on Ritual?",
+                options: ["Standard EOA transfers", "Multi-sig approvals", "Scheduled Transactions", "Proof-of-Stake deposits"],
+                answer: "Scheduled Transactions",
+            },
+            {
+                question: "The **Modular Storage** approach means Ritual's data solutions are:",
+                options: ["Limited to on-chain only", "Storage-agnostic, supporting diverse solutions like Arweave and HuggingFace", "Exclusively centralized", "Only compatible with IPFS"],
+                answer: "Storage-agnostic, supporting diverse solutions like Arweave and HuggingFace",
+            },
+            {
+                question: "The consensus protocol **Symphony** relies on which advanced sharding technique?",
+                options: ["State sharding", "Data sharding", "Dual proof sharding", "Vertical sharding"],
+                answer: "Dual proof sharding",
+            },
+            {
+                question: "Which component allows nodes to selectively choose the types of execution they participate in while still contributing to consensus?",
+                options: ["EVM++", "Guardians", "Resonance", "Symphony"],
+                answer: "Guardians",
+            },
+            {
+                question: "What is the term for the inclusion of in-demand EIPs that improve user and developer experience in Ritual?",
+                options: ["EVM-Lite extensions", "Legacy EVM support", "EVM++ Extensions", "The core protocol"],
+                answer: "EVM++ Extensions",
+            },
+            {
+                question: "Ritual is often described as optimizing its underlying architecture for any type of:",
+                options: ["Client-side scripting", "Web2 infrastructure", "Heterogeneous Compute", "Relational database lookups"],
+                answer: "Heterogeneous Compute",
+            },
+            {
+                question: "What technology is crucial for ensuring the privacy and integrity of code execution, often used alongside AI on Ritual?",
+                options: ["Traditional CPUs", "Virtual Private Networks (VPNs)", "Trusted Execution Environments (TEEs)", "Standard web browsers"],
+                answer: "Trusted Execution Environments (TEEs)",
