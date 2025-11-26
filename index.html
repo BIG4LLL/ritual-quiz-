@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ritualnet Community Aptitude Quiz (No Mascot + Footer Credit)</title>
+    <title>Ritualnet Community Aptitude Quiz (Final)</title>
     
     <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -82,11 +82,12 @@
             </button>
         </div>
 
-        <!-- Start Screen: Dynamic Entry Flow --><div id="start-screen" class="text-center">
-            <p id="phrase-1" class="text-gray-400 mb-8 text-xl opacity-0 transition-opacity duration-500">
+        <!-- Start Screen: Immediate Entry Flow -->
+        <div id="start-screen" class="text-center">
+            <p id="phrase-1" class="text-gray-400 mb-8 text-xl transition-opacity duration-500">
                 Let's find out how ritualised are you.
             </p>
-            <button id="start-button" class="btn-primary w-full py-3 rounded-xl font-bold text-lg text-white opacity-0 transition-opacity duration-500" disabled>
+            <button id="start-button" class="btn-primary w-full py-3 rounded-xl font-bold text-lg text-white">
                 Click to Begin Quiz
             </button>
         </div>
@@ -117,7 +118,7 @@
     <script type="module">
         // --- 70+ Question Bank for High Variability ---
         const quizData = [
-            // [Question definitions remain the same for consistency]
+            // [All questions remain the same for consistency]
             {
                 question: "What is the core focus of the Ritual project?",
                 options: ["Building a faster Layer 1 for payments.", "Integrating Artificial Intelligence and decentralized computation into Web3.", "Creating a new social media platform.", "Only solving scaling issues for existing L2s."],
@@ -322,3 +323,6 @@
                 question: "What technology is crucial for ensuring the privacy and integrity of code execution, often used alongside AI on Ritual?",
                 options: ["Traditional CPUs", "Virtual Private Networks (VPNs)", "Trusted Execution Environments (TEEs)", "Standard web browsers"],
                 answer: "Trusted Execution Environments (TEEs)",
+            },
+            {
+                question: "Which innovation fund
